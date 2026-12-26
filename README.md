@@ -22,3 +22,7 @@ The paid kit adds the full SKILL.md agent skill, BOM template, EN/CN supplier qu
 Free one-page checklist: https://payhip.com/b/YmonJ
 
 Methodology only, no employer/supplier data. Cost review, not engineering certification. Anchors dated Nov 2026 — refresh before use.
+
+## Free tools
+Chinese equipment quote audit tools for supplier quotation review: red-flag self-check and per-ton / per-m2 / per-m3 cross-check calculator for fabricated equipment cost review — https://china-quote-audit.github.io/china-equipment-quote-audit/
+Free one-page red-flag checklist: https://payhip.com/b/YmonJ
