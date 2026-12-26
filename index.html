@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chinese Equipment Quote Audit — Free Red-Flag Self-Check &amp; 3 Cross-Check Calculator</title>
+<meta name="description" content="Free supplier quotation audit tools for Chinese fabricated equipment: 10 red flags in Chinese equipment quotes, plus per-ton / per-m2 / per-m3 cross-check calculator.">
+<style>body{font-family:system-ui,Arial,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;line-height:1.55;color:#222}h1{font-size:26px}label{display:block;margin:10px 0 4px}input{width:100%;padding:9px;font-size:16px;box-sizing:border-box}button{margin-top:14px;padding:11px 20px;font-size:16px;background:#b91c1c;color:#fff;border:0;border-radius:6px;cursor:pointer}#out{background:#fff7ed;border:1px solid #fed7aa;padding:14px;margin-top:16px;border-radius:8px;white-space:pre-line}.flag{margin:6px 0}</style>
+</head><body>
+<h1>Chinese Equipment Quote Audit — Free Tools</h1>
+<p>Spot overpricing and quiet spec downgrades in a Chinese supplier quotation for fabricated equipment (tanks, heat exchangers, dryers, filters) before you pay a deposit.</p>
+<h2>10 red flags — tick what your quote shows</h2>
+<div id="flags"></div>
+<h2>3 cross-check calculator</h2>
+<p>Re-estimate weight from geometry instead of trusting stated tonnage. Stainless steel ≈ 7.93 kg/m²/mm, carbon steel ≈ 7.85 kg/m²/mm.</p>
+<label>Total quote price (any currency)</label><input id="price" type="number" placeholder="e.g. 48000">
+<label>Supplier-stated weight (kg)</label><input id="stated" type="number" placeholder="e.g. 5200">
+<label>Shell/plate surface area (m²)</label><input id="area" type="number" placeholder="e.g. 60">
+<label>Plate thickness (mm)</label><input id="thick" type="number" placeholder="e.g. 6">
+<label>Equipment volume (m³, optional)</label><input id="vol" type="number" placeholder="e.g. 10">
+<button onclick="calc()">Run cross-checks</button>
+<div id="out">Results appear here.</div>
+<p>Free one-page checklist: <a href="https://payhip.com/b/YmonJ">payhip.com/b/YmonJ</a> · Methodology &amp; free checklist source: <a href="https://github.com/china-quote-audit/china-equipment-quote-audit">GitHub — china-equipment-quote-audit</a></p>
+<p><small>Cost review aid only, not engineering certification. Price anchors dated Nov 2026 — refresh before use.</small></p>
+<script>
+var flags=["\"Stainless steel\" with no grade (201/202 replacing 304/316L)","Plate/tube thickness at negative tolerance, or thinner than drawing","VAT counted twice in the BOM","Brand parts priced in, \"or equivalent\" delivered","Polish grade (Ra) / weld treatment unstated","Flange standard swapped, price unchanged","Weight overstated or understated to hide unit price","Accessories quietly removed (manhole, spray ball, gauge)","Freight / export crating implied included, actually excluded","Short validity + heavy deposit to rush you"];
+document.getElementById('flags').innerHTML=flags.map(function(f,i){return '<div class="flag"><label style="display:inline"><input type="checkbox" class="fl" style="width:auto"> '+(i+1)+'. '+f+'</label></div>'}).join('');
+function calc(){
+ var p=+document.getElementById('price').value,s=+document.getElementById('stated').value,a=+document.getElementById('area').value,t=+document.getElementById('thick').value,v=+document.getElementById('vol').value;
+ var n=document.querySelectorAll('.fl:checked').length,lines=[];
+ lines.push('Red flags ticked: '+n+' / 10'+(n>=3?' — pause and ask written questions before any deposit.':n>=1?' — clarify these in writing.':''));
+ if(p&&s)lines.push('Per ton (stated weight): '+(p/(s/1000)).toFixed(0)+' per ton');
+ if(a&&t){var w=a*t*7.93;lines.push('Geometry weight estimate (stainless): '+w.toFixed(0)+' kg'+(s?' — stated is '+(100*s/w).toFixed(0)+'% of estimate':''));
+  if(p)lines.push('Per ton (geometry weight): '+(p/(w/1000)).toFixed(0)+' per ton');}
+ if(p&&a)lines.push('Per m² of shell area: '+(p/a).toFixed(0)+' per m²');
+ if(p&&v)lines.push('Per m³ of volume: '+(p/v).toFixed(0)+' per m³');
+ lines.push('If per-ton, per-m² and per-m³ tell different stories vs competing quotes, one of them is hiding a downgrade.');
+ document.getElementById('out').textContent=lines.join('\n');
+}
+</script></body></html>
